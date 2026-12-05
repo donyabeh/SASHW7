@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_meps_expenditure",
+  "source_file": "HW7BehrooziD.sas",
+  "source_blob_sha": "a584696c36c169bf22f21acf8d6e7bbda0fd7bfd",
+  "source_commit": "e3500f33595724cb753cca898d9546df6e988f54",
+  "notes": "MEPS expenditure part (1a-1c); their statements unchanged, input file replaced by an inline/temp sample of rows with the same layout"
+}

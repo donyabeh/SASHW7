@@ -1,0 +1,148 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          *1a;
+5          /* sample MEPS fixed-width records written to a temp file so the script's own INPUT runs as written */
+6          filename MEPSfile temp;
+NOTE: Fileref MEPSFILE assigned to temp file.
+7          data _null_;
+8          	file MEPSfile;
+9          	do i = 1 to 24;
+10         		id = put(1000000000 + i, 10.);
+11         		age = 15 + mod(i*7, 60);
+12         		sex = 1 + mod(i, 2);
+13         		smk = 1 + mod(i, 4);
+14         		exp = round(mod(i*i*263, 9000));
+15         		put @11 id $10. @182 age z2. @192 sex 1. @635 smk z2. @2703 exp z7.;
+16         	end;
+17         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref MEPSfile (/tmp/work/r_8355db4fdbd44269b86e43f1d57af1ba/work/c4b01d36-dcbe-4428-8e05-e81b54b7579f/jenner_temp_MEPSFILE_78f3d81f571047279ea2ab226d88c7d6.tmp)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+18
+19         data meps2020;
+20         	infile MEPSfile;
+21         	input dupersID $ 11-20 age20x 182-183 sex 192 oftsmk53 635-636 totexp20 2703-2709;
+22         run;
+NOTE: DATA WORK.MEPS2020
+
+NOTE: Reading from fileref MEPSfile (work/c4b01d36-dcbe-4428-8e05-e81b54b7579f/jenner_temp_MEPSFILE_78f3d81f571047279ea2ab226d88c7d6.tmp)
+
+NOTE: 24 records were read from the infile MEPSFILE.
+NOTE: The data set WORK.MEPS2020 has 24 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+23
+24         data mepsUse;
+25           set meps2020;
+26
+27           if age20x >= 18 and oftsmk53 >= 1;
+28
+29           currSmoke = 0;
+30           if oftsmk53 in (1,2) then currSmoke = 1;
+31
+32           if      18 <= age20x <= 34 then ageGrp = 1;
+33           else if 35 <= age20x <= 64 then ageGrp = 2;
+34           else if       age20x >= 65 then ageGrp = 3;
+35
+36           if          totexp20  =    0 then expGrp = 1;
+37           else if 0 < totexp20 <= 1000 then expGrp = 2;
+38           else if     totexp20 >  1000 then expGrp = 3;
+39
+40           if         0    <= totexp20 <= 224     then expQuartile = 1;
+41           else if  224    <  totexp20 <= 1546    then expQuartile = 2;
+42           else if 1546    <  totexp20 <= 5740.50 then expQuartile = 3;
+43           else if 5740.50 <  totexp20            then expQuartile = 4;
+44         run;
+NOTE: DATA WORK.MEPSUSE
+
+
+NOTE: There were 24 observations read from the data set WORK.MEPS2020.
+NOTE: The data set WORK.MEPSUSE has 24 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+45
+46         *1b;
+47         proc format;
+48         	value quartile 1 = '1st Quartile'
+49         	               2 = '2nd Quartile'
+50         	               3 = '3rd Quartile'
+51         	               4 = '4th Quartile';
+52         	value age 1 = '18-34'
+53         	          2 = '35-64'
+54         	          3 = '65+';
+55         	value gender 1 = 'Male'
+56         	             2 = 'Female';
+57         	value smoker 0 = 'Non-smoker'
+58         	             1 = 'Smoker';
+59         run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT quartile defined (4 ranges).
+NOTE: FORMAT age defined (3 ranges).
+NOTE: FORMAT gender defined (2 ranges).
+NOTE: FORMAT smoker defined (2 ranges).
+60
+61         proc sgplot data = mepsUse pctlevel=group;
+62         	vbar sex / stat=percent group=expQuartile;
+63         	title justify=left 'Level of Medical Expenditures by Sex';
+64         	xaxis label='Sex';
+65         	yaxis label='% within Sex';
+66         	format sex gender. expQuartile quartile.;
+67         	keylegend / title='Expenditures';
+68         run;
+NOTE: PROC SGPLOT data=WORK.MEPSUSE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+69
+70         proc sgplot data = mepsUse pctlevel=group;
+71         	vbar ageGrp / stat=percent group=expQuartile;
+72         	title justify=left 'Level of Medical Expenditures by Age Group';
+73         	xaxis label='Age Group';
+74         	yaxis label='% within Age Group';
+75         	format ageGrp age. expQuartile quartile.;
+76         	keylegend / title='Expenditures';
+77         run;
+NOTE: PROC SGPLOT data=WORK.MEPSUSE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+78
+79         proc sgplot data = mepsUse pctlevel=group;
+80         	vbar currSmoke / stat=percent group=expQuartile;
+81         	title justify=left 'Level of Medical Expenditures by Smoking Status';
+82         	xaxis label='Smoking Status';
+83         	yaxis label='% within Smoking Status';
+84         	format currSmoke smoker. expQuartile quartile.;
+85         	keylegend / title='Expenditures';
+86         run;
+NOTE: PROC SGPLOT data=WORK.MEPSUSE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot2.svg
+87
+88         *1c;
+89         proc freq data = mepsUse;
+90         	tables sex*expQuartile;
+91         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+92
+93         proc freq data = mepsUse;
+94         	tables ageGrp*expQuartile;
+95         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+96
+97         proc freq data = mepsUse;
+98         	tables currSmoke*expQuartile;
+99         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+100        *The different colored areas in the graph above frequencies are row percents, as given in my proc freq outputs;
+101
