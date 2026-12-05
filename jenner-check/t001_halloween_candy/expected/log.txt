@@ -1,0 +1,142 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          *1a;
+5          data hallCandies;
+6          	infile datalines dlm = ',' dsd firstobs = 2;
+7          	input id $ age costume M_and_Ms Three_Musketeers Milky_Way Snickers Twizzlers Laffy_Taffy Mars Reeses
+8          	Swedish_Fish Gobstoppers Milk_Duds Tootsie_Rolls Kit_Kat Starburst Butterfinger;
+9          datalines;
+31         ;
+32         run;
+NOTE: DATA WORK.HALLCANDIES
+
+NOTE: Processing inline DATALINES (21 lines)
+
+NOTE: The data set WORK.HALLCANDIES has 20 observations and 18 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+33
+34         *1b;
+35         proc means data = hallCandies;
+36         	var age costume;
+37         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+38
+39         *1c;
+40         proc means noprint data = hallCandies;
+41         	var costume;
+42         	output out = costumeSummary mean(costume) = costume_mean;
+43         run;
+NOTE: PROC MEANS
+NOTE: Output dataset WORK.COSTUMESUMMARY has 1 observations and 3 variables.
+NOTE: PROC MEANS statement used.
+44
+45         data recoded_candies (drop=_type_ _freq_);
+46         	if _N_ = 1 then set costumeSummary;
+47         	set hallCandies;
+48         	tot_candy = sum(of M_and_Ms -- Butterfinger);
+49         	avg_candy = mean(of M_and_Ms -- Butterfinger);
+50         	if age >= 0 and age <= 5 then ageGrp = 1;
+51         	else if 5 < age <= 10 then ageGrp = 2;
+52         	else if 10 < age <= 15 then ageGrp = 3;
+53         	else if 15 < age <=20 then ageGrp = 4;
+54         	else if age > 20 then ageGrp = 5;
+55         	if costume > costume_mean then costume_abv_avg = 1;
+56         	else costume_abv_avg = 0;
+57         run;
+NOTE: DATA WORK.RECODED_CANDIES
+
+
+NOTE: There were 20 observations read from the data set WORK.HALLCANDIES.
+NOTE: There were 1 observations read from the data set WORK.COSTUMESUMMARY.
+NOTE: The data set WORK.RECODED_CANDIES has 20 observations and 23 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+58
+59         *1d;
+60         proc freq data = recoded_candies;
+61         	tables ageGrp costume_abv_avg;
+62         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+63
+64         *1e;
+65         proc format;
+66         	value age 1 = '0-5'
+67         	          2 = '6-10'
+68         	          3 = '11-15'
+69         	          4 = '16-20'
+70         	          5 = '21+';
+71         	 value costume 1 = 'Above Average'
+72         	               0 = 'Below Average';
+73         run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT age defined (5 ranges).
+NOTE: FORMAT costume defined (2 ranges).
+74
+75         ods noptitle;
+76         proc means data = recoded_candies nonobs maxdec=2;
+77         	var tot_candy;
+78         	class ageGrp;
+79         	title 'Descriptive Statistics for Total Candy by Age Group';
+80         	label tot_candy = '(Total Candy)';
+81         	label ageGrp = 'Age Group';
+82         	format ageGrp age.;
+83         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+84
+85         ods noptitle;
+86         proc means data = recoded_candies nonobs maxdec=2;
+87         	var tot_candy;
+88         	class costume_abv_avg;
+89         	title 'Descriptive Statistics for Total Candy by Costume';
+90         	label tot_candy = '(Total Candy)';
+91         	label costume_abv_avg = 'Costume';
+92         	format costume_abv_avg costume.;
+93         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+94
+95         *1f;
+96         proc sort data = recoded_candies;
+97         	by id;
+98         run;
+NOTE: PROC SORT data=WORK.RECODED_CANDIES
+
+NOTE: There were 20 observations read from the data set WORK.RECODED_CANDIES.
+NOTE: The data set WORK.RECODED_CANDIES has 20 observations and 23 variables.
+NOTE: PROC SORT statement used.
+99
+100        proc transpose data = recoded_candies out = new_candies (rename=(_name_=brand col1=count));
+101        	by id;
+102        	var M_and_Ms -- Butterfinger;
+103        run;
+NOTE: PROC TRANSPOSE data=WORK.RECODED_CANDIES
+
+NOTE: The data set WORK.NEW_CANDIES has 300 observations and 3 variables.
+104
+105        proc print data = new_candies;
+106        run;
+NOTE: PROC PRINT data=WORK.NEW_CANDIES
+
+
+NOTE: There were 100 observations read from the data set WORK.NEW_CANDIES.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+107
+108        *1g; *come back to this, maximum candies doesn't match the actual max from previous data set;
+109        proc means data = new_candies;
+110        	by id;
+111        	var count;
+112        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+113

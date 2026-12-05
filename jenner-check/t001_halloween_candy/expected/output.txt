@@ -1,0 +1,233 @@
+                                                   The Jenner System              05:04 Saturday, December 5, 2026     1
+
+                                                  The MEANS Procedure
+
+                     Variable     N            Mean         Std Dev         Minimum         Maximum
+                     ------------------------------------------------------------------------------
+                     age         20      12.9000000       5.9550951       6.0000000      25.0000000
+                     costume     20       4.7500000       3.3853399       0.0000000      10.0000000
+                     ------------------------------------------------------------------------------
+
+                                                   The Jenner System              05:04 Saturday, December 5, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                              ageGrp    Frequency     Percent     Frequency      Percent
+                              -----------------------------------------------------------
+                                   2           8       40.00             8        40.00
+                                   3           5       25.00            13        65.00
+                                   4           5       25.00            18        90.00
+                                   5           2       10.00            20       100.00
+
+                                                                      Cumulative    Cumulative
+                          costume_abv_avg    Frequency     Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                                        0          10       50.00            10        50.00
+                                        1          10       50.00            20       100.00
+                                  Descriptive Statistics for Total Candy by Age Group                                  3
+                                                                                  05:04 Saturday, December 5, 2026
+
+                                     Analysis Variable : tot_candy (Total Candy)
+
+                    Age Group     N            Mean         Std Dev         Minimum         Maximum
+                    -------------------------------------------------------------------------------
+                    6-10          8           35.63            5.50           27.00           42.00
+
+                    11-15         5           41.80            4.32           38.00           49.00
+
+                    16-20         5           34.20            6.69           29.00           42.00
+
+                    21+           2           36.00            4.24           33.00           39.00
+                    -------------------------------------------------------------------------------
+
+                                   Descriptive Statistics for Total Candy by Costume                                   4
+                                                                                  05:04 Saturday, December 5, 2026
+
+                                     Analysis Variable : tot_candy (Total Candy)
+
+                  Costume           N            Mean         Std Dev         Minimum         Maximum
+                  -----------------------------------------------------------------------------------
+                  Below Average    10           39.10            4.86           29.00           49.00
+
+                  Above Average    10           34.60            6.15           27.00           42.00
+                  -----------------------------------------------------------------------------------
+
+                                   Descriptive Statistics for Total Candy by Costume                                   5
+                                                                                  05:04 Saturday, December 5, 2026
+
+                                        Obs    id     brand               count
+
+                                          1    P01    M_and_Ms              3
+                                          2    P01    Three_Musketeers      5
+                                          3    P01    Milky_Way             0
+                                          4    P01    Snickers              0
+                                          5    P01    Twizzlers             4
+                                          6    P01    Laffy_Taffy           0
+                                          7    P01    Mars                  2
+                                          8    P01    Reeses                4
+                                          9    P01    Swedish_Fish          0
+                                         10    P01    Gobstoppers           4
+                                         11    P01    Milk_Duds             1
+                                         12    P01    Tootsie_Rolls         0
+                                         13    P01    Kit_Kat               0
+                                         14    P01    Starburst             3
+                                         15    P01    Butterfinger          3
+                                         16    P02    M_and_Ms              0
+                                         17    P02    Three_Musketeers      4
+                                         18    P02    Milky_Way             3
+                                         19    P02    Snickers              0
+                                         20    P02    Twizzlers             4
+                                         21    P02    Laffy_Taffy           0
+                                         22    P02    Mars                  1
+                                         23    P02    Reeses                5
+                                         24    P02    Swedish_Fish          5
+                                         25    P02    Gobstoppers           4
+                                         26    P02    Milk_Duds             0
+                                         27    P02    Tootsie_Rolls         4
+                                         28    P02    Kit_Kat               4
+                                         29    P02    Starburst             3
+                                         30    P02    Butterfinger          0
+                                         31    P03    M_and_Ms              4
+                                         32    P03    Three_Musketeers      1
+                                         33    P03    Milky_Way             2
+                                         34    P03    Snickers              3
+                                         35    P03    Twizzlers             1
+                                         36    P03    Laffy_Taffy           4
+                                         37    P03    Mars                  0
+                                         38    P03    Reeses                4
+                                         39    P03    Swedish_Fish          2
+                                         40    P03    Gobstoppers           4
+                                         41    P03    Milk_Duds             5
+                                         42    P03    Tootsie_Rolls         1
+                                         43    P03    Kit_Kat               0
+                                         44    P03    Starburst             4
+                                         45    P03    Butterfinger          4
+                                         46    P04    M_and_Ms              0
+                                         47    P04    Three_Musketeers      4
+                                         48    P04    Milky_Way             5
+                                         49    P04    Snickers              0
+                                         50    P04    Twizzlers             4
+                                         51    P04    Laffy_Taffy           0
+                                         52    P04    Mars                  4
+                                         53    P04    Reeses                1
+                                         54    P04    Swedish_Fish          3
+                                         55    P04    Gobstoppers           5
+                                         56    P04    Milk_Duds             4
+                                         57    P04    Tootsie_Rolls         3
+                                         58    P04    Kit_Kat               2
+                                         59    P04    Starburst             3
+                                         60    P04    Butterfinger          4
+                                         61    P05    M_and_Ms              2
+                                         62    P05    Three_Musketeers      1
+                                         63    P05    Milky_Way             1
+                                         64    P05    Snickers              5
+                                         65    P05    Twizzlers             1
+                                         66    P05    Laffy_Taffy           0
+                                         67    P05    Mars                  4
+                                         68    P05    Reeses                2
+                                         69    P05    Swedish_Fish          4
+                                         70    P05    Gobstoppers           3
+                                         71    P05    Milk_Duds             2
+                                         72    P05    Tootsie_Rolls         5
+                                         73    P05    Kit_Kat               3
+                                         74    P05    Starburst             2
+                                         75    P05    Butterfinger          4
+                                         76    P06    M_and_Ms              4
+                                         77    P06    Three_Musketeers      3
+                                         78    P06    Milky_Way             1
+                                         79    P06    Snickers              2
+                                         80    P06    Twizzlers             1
+                                         81    P06    Laffy_Taffy           3
+                                         82    P06    Mars                  3
+                                         83    P06    Reeses                0
+                                         84    P06    Swedish_Fish          5
+                                         85    P06    Gobstoppers           0
+                                         86    P06    Milk_Duds             4
+                                         87    P06    Tootsie_Rolls         4
+                                         88    P06    Kit_Kat               2
+                                         89    P06    Starburst             2
+                                         90    P06    Butterfinger          5
+                                         91    P07    M_and_Ms              3
+                                         92    P07    Three_Musketeers      4
+                                         93    P07    Milky_Way             3
+                                         94    P07    Snickers              0
+                                         95    P07    Twizzlers             0
+                                         96    P07    Laffy_Taffy           2
+                                         97    P07    Mars                  3
+                                         98    P07    Reeses                5
+                                         99    P07    Swedish_Fish          5
+                                        100    P07    Gobstoppers           0
+
+                                   Descriptive Statistics for Total Candy by Costume                                   6
+                                                                                  05:04 Saturday, December 5, 2026
+
+-------------------------------------------------------- id=P01 --------------------------------------------------------
+
+                                               Analysis Variable : count
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           15       1.9333333       1.8695556       0.0000000       5.0000000
+                           ------------------------------------------------------------------
+
+
+-------------------------------------------------------- id=P02 --------------------------------------------------------
+
+                                               Analysis Variable : count
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           15       2.4666667       2.0307165       0.0000000       5.0000000
+                           ------------------------------------------------------------------
+
+
+-------------------------------------------------------- id=P03 --------------------------------------------------------
+
+                                               Analysis Variable : count
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           15       2.6000000       1.6818357       0.0000000       5.0000000
+                           ------------------------------------------------------------------
+
+
+-------------------------------------------------------- id=P04 --------------------------------------------------------
+
+                                               Analysis Variable : count
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           15       2.8000000       1.7808505       0.0000000       5.0000000
+                           ------------------------------------------------------------------
+
+
+-------------------------------------------------------- id=P05 --------------------------------------------------------
+
+                                               Analysis Variable : count
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           15       2.6000000       1.5491933       0.0000000       5.0000000
+                           ------------------------------------------------------------------
+
+
+-------------------------------------------------------- id=P06 --------------------------------------------------------
+
+                                               Analysis Variable : count
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           15       2.6000000       1.6388149       0.0000000       5.0000000
+                           ------------------------------------------------------------------
+
+
+-------------------------------------------------------- id=P07 --------------------------------------------------------
+
+                                               Analysis Variable : count
+
+                            N            Mean         Std Dev         Minimum         Maximum
+                           ------------------------------------------------------------------
+                           10       2.5000000       1.9578900       0.0000000       5.0000000
+                           ------------------------------------------------------------------
+

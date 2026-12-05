@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-05T05:04:13.702072Z",
+  "_captured_run_id": "r_8355db4fdbd44269b86e43f1d57af1ba",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: There were 24 observations read from the data set WORK.MEPS2020."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,85 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          *2a;
+5          /* sample season rows written to a temp file so the script's own INPUT runs as written */
+6          filename nflFILE temp;
+NOTE: Fileref NFLFILE assigned to temp file.
+7          data _null_;
+8          	file nflFILE;
+9          	put 'Rk,Year,Tms,RshTD,RecTD,PR_TD,KR_TD,FblTD,IntTD,OthTD,AllTD,2PM,2PA,D2P,XPM,XPA,FGM,FGA,Sfty,Pts';
+10         	put 'Rk,Year,Tms,RshTD,RecTD,PR_TD,KR_TD,FblTD,IntTD,OthTD,AllTD,2PM,2PA,D2P,XPM,XPA,FGM,FGA,Sfty,Pts';
+11         	do i = 1 to 30;
+12         		yr = 1993 + i;
+13         		pts = round(19 + 3*sin(i/3) + i/20, 0.1);
+14         		put i +(-1) ',' yr +(-1) ',30,2,2,0,0,0,0,0,4,0,0,0,3,3,1,1,0,' pts;
+15         	end;
+16         run;
+NOTE: DATA _null_
+
+NOTE: Writing to fileref nflFILE (/tmp/work/r_c85f4aeda05b4e0680a409a1728c9902/work/5fa522f1-ace0-4db3-ac2b-6e51fa07a5fe/jenner_temp_NFLFILE_42d0858cceaf48b98a91bc3cf5a35482.tmp)
+
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+17
+18         data nfl;
+19         	infile nflFILE dlm=',' dsd firstobs = 3;
+20         	input Rk Year Tms RshTD RecTD PR_TD KR_TD FblTD IntTD OthTD AllTD twoPM twoPA D2P XPM XPA FGM FGA Sfty Pts;
+21         run;
+NOTE: DATA WORK.NFL
+
+NOTE: Reading from fileref nflFILE (work/5fa522f1-ace0-4db3-ac2b-6e51fa07a5fe/jenner_temp_NFLFILE_42d0858cceaf48b98a91bc3cf5a35482.tmp)
+
+NOTE: 30 records were read from the infile NFLFILE.
+NOTE: The data set WORK.NFL has 30 observations and 20 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+22
+23         *2b;
+24         proc means data = nfl;
+25         	var Rk Tms Pts;
+26         run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+27
+28         *2c;
+29         proc sgplot data = nfl;
+30         	scatter x = Year y = Pts / markerattrs=(symbol=circlefilled color=grey);
+31         	title1 justify=left 'Average points per team, per game';
+32         	title2 justify=left 'NFL 1922-2022';
+33         	xaxis values=(1920 to 2025 by 5) label='Year' valueattrs=(size=0.25 cm);
+34         	yaxis values=(0 to 25 by 1) display =(nolabel) valueattrs=(size=0.25 cm);
+35         run;
+NOTE: PROC SGPLOT data=WORK.NFL
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+36
+37         *2d;
+38         data nfl_plot;
+39         	set nfl;
+40         	if Year = 2020 then is2020='2020';
+41         	else is2020 = '';
+42         run;
+NOTE: DATA WORK.NFL_PLOT
+
+
+NOTE: There were 30 observations read from the data set WORK.NFL.
+NOTE: The data set WORK.NFL_PLOT has 30 observations and 21 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+43
+44         proc sgplot data = nfl_plot noborder;
+45         	where 1970<= Year <= 2020;
+46         	scatter x = Year y = Pts / markerattrs=(symbol=circlefilled color=grey)
+47         	datalabel = is2020 datalabelattrs=(color=red);
+48         	title1 justify=left 'Average points per team, per game';
+49         	xaxis display=(noline) values=(1970 to 2020 by 5) label='Year' valueattrs=(size=0.25 cm);
+50         	yaxis grid display=(noline) values=(17 to 25 by 1) display =(nolabel) valueattrs=(size=0.25 cm);
+51         run;
+NOTE: PROC SGPLOT data=WORK.NFL_PLOT
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
